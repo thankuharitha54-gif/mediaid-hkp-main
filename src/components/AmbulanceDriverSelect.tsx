@@ -11,7 +11,7 @@ import { distanceInKm, getCurrentLocation } from "@/lib/location";
 
 const AMBULANCE_DRIVERS = [
   {
-    number: "07947114515",
+    number: "6238942617",
     hub: "Thiruvananthapuram service area",
     latitude: 8.5241,
     longitude: 76.9366,
