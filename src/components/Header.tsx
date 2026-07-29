@@ -24,10 +24,21 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          <Link to="/" {...linkProps} activeOptions={{ exact: true }}>{t("nav_home")}</Link>
-          <Link to="/emergencies" {...linkProps}>{t("nav_emergencies")}</Link>
-          <Link to="/diseases" {...linkProps}>{t("nav_diseases")}</Link>
-          <Link to="/contacts" {...linkProps}>{t("nav_contacts")}</Link>
+          <Link to="/" {...linkProps} activeOptions={{ exact: true }}>
+            {t("nav_home")}
+          </Link>
+          <Link to="/emergencies" {...linkProps}>
+            {t("nav_emergencies")}
+          </Link>
+          <Link to="/diseases" {...linkProps}>
+            {t("nav_diseases")}
+          </Link>
+          <Link to="/student" {...linkProps}>
+            Student Field
+          </Link>
+          <Link to="/contacts" {...linkProps}>
+            {t("nav_contacts")}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">

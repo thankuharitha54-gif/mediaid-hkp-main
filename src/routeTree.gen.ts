@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as StudentRouteImport } from './routes/student'
 import { Route as DiseasesIndexRouteImport } from './routes/diseases.index'
 import { Route as DiseasesSlugRouteImport } from './routes/diseases.$slug'
 import { Route as EmergenciesIndexRouteImport } from './routes/emergencies.index'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContactsRoute = ContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentRoute = StudentRouteImport.update({
+  id: '/student',
+  path: '/student',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiseasesIndexRoute = DiseasesIndexRouteImport.update({
@@ -50,6 +56,7 @@ const EmergenciesSlugRoute = EmergenciesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/student': typeof StudentRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
   '/emergencies/$slug': typeof EmergenciesSlugRoute
   '/diseases/': typeof DiseasesIndexRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/student': typeof StudentRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
   '/emergencies/$slug': typeof EmergenciesSlugRoute
   '/diseases': typeof DiseasesIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/student': typeof StudentRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
   '/emergencies/$slug': typeof EmergenciesSlugRoute
   '/diseases/': typeof DiseasesIndexRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contacts'
+    | '/student'
     | '/diseases/$slug'
     | '/emergencies/$slug'
     | '/diseases/'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contacts'
+    | '/student'
     | '/diseases/$slug'
     | '/emergencies/$slug'
     | '/diseases'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contacts'
+    | '/student'
     | '/diseases/$slug'
     | '/emergencies/$slug'
     | '/diseases/'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactsRoute: typeof ContactsRoute
+  StudentRoute: typeof StudentRoute
   DiseasesSlugRoute: typeof DiseasesSlugRoute
   EmergenciesSlugRoute: typeof EmergenciesSlugRoute
   DiseasesIndexRoute: typeof DiseasesIndexRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/contacts'
       fullPath: '/contacts'
       preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student': {
+      id: '/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof StudentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/diseases/': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactsRoute: ContactsRoute,
+  StudentRoute: StudentRoute,
   DiseasesSlugRoute: DiseasesSlugRoute,
   EmergenciesSlugRoute: EmergenciesSlugRoute,
   DiseasesIndexRoute: DiseasesIndexRoute,
