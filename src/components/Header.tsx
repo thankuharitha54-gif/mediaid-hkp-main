@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { Moon, Sun, Heart } from "lucide-react";
+import { Moon, Sun, Heart, Menu, X } from "lucide-react";
+import { useState } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 
 export function Header() {
   const { t, lang, setLang } = useI18n();
   const { theme, toggle } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const linkProps = {
     activeProps: { className: "text-primary" },
@@ -23,7 +25,7 @@ export function Header() {
           <span className="font-display text-lg font-bold tracking-tight">{t("brand")}</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           <Link to="/" {...linkProps} activeOptions={{ exact: true }}>
             {t("nav_home")}
           </Link>
@@ -65,8 +67,70 @@ export function Header() {
           >
             108
           </a>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card hover:bg-accent transition-colors lg:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+      {mobileMenuOpen && (
+        <nav className="border-t border-border/60 bg-background px-4 py-3 shadow-lg lg:hidden">
+          <div className="mx-auto grid max-w-7xl gap-1">
+            <Link
+              to="/"
+              activeOptions={{ exact: true }}
+              {...linkProps}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2.5"
+            >
+              {t("nav_home")}
+            </Link>
+            <Link
+              to="/emergencies"
+              {...linkProps}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2.5"
+            >
+              {t("nav_emergencies")}
+            </Link>
+            <Link
+              to="/diseases"
+              {...linkProps}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2.5"
+            >
+              {t("nav_diseases")}
+            </Link>
+            <Link
+              to="/student"
+              {...linkProps}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2.5"
+            >
+              Student Field
+            </Link>
+            <Link
+              to="/contacts"
+              {...linkProps}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2.5"
+            >
+              {t("nav_contacts")}
+            </Link>
+            <a
+              href="tel:108"
+              className="mt-1 inline-flex items-center justify-center rounded-lg bg-emergency px-3 py-2.5 text-sm font-semibold text-emergency-foreground"
+            >
+              Call emergency 108
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

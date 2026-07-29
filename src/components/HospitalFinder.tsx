@@ -1,4 +1,4 @@
-import { Hospital, LocateFixed, MapPin, Star } from "lucide-react";
+import { ExternalLink, Hospital, LocateFixed, MapPin, Star, Stethoscope } from "lucide-react";
 import { useState } from "react";
 import { distanceInKm, getCurrentLocation } from "@/lib/location";
 
@@ -186,6 +186,24 @@ function specialtyFor(condition: string, animalBite: boolean) {
   return speciality[condition] ?? "Ask the emergency desk for the appropriate specialist.";
 }
 
+function prototypeDoctorAvailability(condition: string, animalBite: boolean, index: number) {
+  const specialty = animalBite
+    ? "Emergency medicine"
+    : ({
+        dengue: "Internal medicine",
+        malaria: "Internal medicine",
+        diabetes: "Diabetology",
+        hypertension: "Cardiology",
+        asthma: "Pulmonology",
+        tuberculosis: "Pulmonology",
+      }[condition] ?? "Emergency medicine");
+  const prototypeSchedules = [
+    { doctor: "Dr. Anaya", time: "Available today, 10:00 AM–3:00 PM" },
+    { doctor: "Dr. Rohan", time: "Available today, 2:00 PM–7:00 PM" },
+  ];
+  return { specialty, ...prototypeSchedules[index % prototypeSchedules.length] };
+}
+
 export function HospitalFinder({
   condition,
   conditionLabel,
@@ -262,26 +280,49 @@ export function HospitalFinder({
       )}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        {hospitals.map((hospital) => (
-          <article key={hospital.name} className="rounded-2xl border border-border bg-card p-4">
-            <div className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <div>
-                <h3 className="font-semibold leading-snug">{hospital.name}</h3>
-                <p className="mt-1 flex items-center gap-1 text-sm font-medium text-amber-600">
-                  <Star className="h-4 w-4 fill-current" /> {hospital.rating.toFixed(1)} / 5
-                </p>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {hospital.note}. {specialtyFor(condition, animalBite)}
-                </p>
+        {hospitals.map((hospital, index) => {
+          const availability = prototypeDoctorAvailability(condition, animalBite, index);
+          const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${hospital.name}, ${district}, Kerala`)}`;
+          return (
+            <article key={hospital.name} className="rounded-2xl border border-border bg-card p-4">
+              <div className="flex gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <div>
+                  <h3 className="font-semibold leading-snug">{hospital.name}</h3>
+                  <p className="mt-1 flex items-center gap-1 text-sm font-medium text-amber-600">
+                    <Star className="h-4 w-4 fill-current" /> {hospital.rating.toFixed(1)} / 5
+                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {hospital.note}. {specialtyFor(condition, animalBite)}
+                  </p>
+                  <div className="mt-3 rounded-xl bg-secondary/60 p-3 text-xs">
+                    <p className="flex items-center gap-1 font-semibold text-foreground">
+                      <Stethoscope className="h-3.5 w-3.5 text-primary" /> Prototype doctor
+                      availability
+                    </p>
+                    <p className="mt-1 text-muted-foreground">
+                      {availability.doctor} · {availability.specialty}
+                    </p>
+                    <p className="mt-1 font-medium text-teal">{availability.time}</p>
+                  </div>
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                  >
+                    <MapPin className="h-4 w-4" /> Get directions{" "}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
       <p className="mt-4 text-xs text-muted-foreground">
-        Ratings are guidance only; call ahead to confirm specialist availability and emergency
-        capacity.
+        Ratings are guidance only. Doctor availability is prototype data only; call the hospital to
+        confirm real-time availability and emergency capacity.
       </p>
     </section>
   );
