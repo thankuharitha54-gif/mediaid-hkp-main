@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, BookOpen, HeartPulse, PawPrint, ShieldCheck, Stethoscope } from "lucide-react";
 import { DISEASES, EMERGENCIES, MYTHS } from "@/data/content";
 import { pick, useI18n } from "@/lib/i18n";
+import { GuideIcon } from "@/components/GuideIcon";
 
 export const Route = createFileRoute("/student")({
   head: () => ({
@@ -78,8 +79,8 @@ function StudentField() {
               className="group rounded-3xl border border-border bg-card p-6 shadow-sm"
             >
               <summary className="flex cursor-pointer list-none items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal/10 text-2xl">
-                  {disease.emoji}
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal/10 text-teal">
+                  <GuideIcon slug={disease.slug} className="h-6 w-6" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-xl font-bold">
@@ -125,8 +126,8 @@ function StudentField() {
               className="group rounded-3xl border border-border bg-card p-6 shadow-sm"
             >
               <summary className="flex cursor-pointer list-none items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emergency/10 text-2xl">
-                  {guide.emoji}
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emergency/10 text-emergency">
+                  <GuideIcon slug={guide.slug} className="h-6 w-6" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-xl font-bold">
@@ -183,7 +184,9 @@ function StudentField() {
               className="rounded-3xl border border-emergency/30 bg-emergency/5 p-6"
             >
               <div className="flex items-center gap-3">
-                <span className="text-3xl">{guide.emoji}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emergency/10 text-emergency">
+                  <GuideIcon slug={guide.slug} className="h-6 w-6" />
+                </span>
                 <h3 className="font-display text-xl font-bold">{pick(guide.name, lang)}</h3>
               </div>
               <p className="mt-3 text-sm">{pick(guide.summary, lang)}</p>

@@ -5,6 +5,7 @@ import heroImg from "@/assets/hero.jpg";
 import { useI18n, pick } from "@/lib/i18n";
 import { EMERGENCIES, DISEASES, MYTHS, DAILY_TIP } from "@/data/content";
 import { AmbulanceDriverSelect } from "@/components/AmbulanceDriverSelect";
+import { GuideIcon } from "@/components/GuideIcon";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -23,8 +24,12 @@ function Index() {
   const results = useMemo(() => {
     const query = q.trim().toLowerCase();
     if (!query) return null;
-    const em = EMERGENCIES.filter((e) => pick(e.name, lang).toLowerCase().includes(query) || e.slug.includes(query));
-    const di = DISEASES.filter((d) => pick(d.name, lang).toLowerCase().includes(query) || d.slug.includes(query));
+    const em = EMERGENCIES.filter(
+      (e) => pick(e.name, lang).toLowerCase().includes(query) || e.slug.includes(query),
+    );
+    const di = DISEASES.filter(
+      (d) => pick(d.name, lang).toLowerCase().includes(query) || d.slug.includes(query),
+    );
     return { em, di };
   }, [q, lang]);
 
@@ -46,7 +51,9 @@ function Index() {
                 {t("hero_title_2")}
               </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">{t("hero_sub")}</p>
+            <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
+              {t("hero_sub")}
+            </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <div className="flex flex-1 items-center gap-2 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-ring">
@@ -69,19 +76,31 @@ function Index() {
                   <ul className="grid gap-2 sm:grid-cols-2">
                     {results.em.map((e) => (
                       <li key={e.slug}>
-                        <Link to="/emergencies/$slug" params={{ slug: e.slug }} className="flex items-center gap-2 rounded-lg p-2 hover:bg-accent">
-                          <span className="text-lg">{e.emoji}</span>
+                        <Link
+                          to="/emergencies/$slug"
+                          params={{ slug: e.slug }}
+                          className="flex items-center gap-2 rounded-lg p-2 hover:bg-accent"
+                        >
+                          <GuideIcon slug={e.slug} className="h-5 w-5 text-primary" />
                           <span className="text-sm font-medium">{pick(e.name, lang)}</span>
-                          <span className="ml-auto text-xs text-muted-foreground">{t("nav_emergencies")}</span>
+                          <span className="ml-auto text-xs text-muted-foreground">
+                            {t("nav_emergencies")}
+                          </span>
                         </Link>
                       </li>
                     ))}
                     {results.di.map((d) => (
                       <li key={d.slug}>
-                        <Link to="/diseases/$slug" params={{ slug: d.slug }} className="flex items-center gap-2 rounded-lg p-2 hover:bg-accent">
-                          <span className="text-lg">{d.emoji}</span>
+                        <Link
+                          to="/diseases/$slug"
+                          params={{ slug: d.slug }}
+                          className="flex items-center gap-2 rounded-lg p-2 hover:bg-accent"
+                        >
+                          <GuideIcon slug={d.slug} className="h-5 w-5 text-teal" />
                           <span className="text-sm font-medium">{pick(d.name, lang)}</span>
-                          <span className="ml-auto text-xs text-muted-foreground">{t("nav_diseases")}</span>
+                          <span className="ml-auto text-xs text-muted-foreground">
+                            {t("nav_diseases")}
+                          </span>
                         </Link>
                       </li>
                     ))}
@@ -122,10 +141,17 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("quick_access")}</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("all_emergencies")}</h2>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              {t("quick_access")}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              {t("all_emergencies")}
+            </h2>
           </div>
-          <Link to="/emergencies" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+          <Link
+            to="/emergencies"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
             {t("read_more")} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -144,16 +170,27 @@ function Index() {
               >
                 <div className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition bg-gradient-to-br from-primary/5 to-teal/5" />
                 <div className="flex items-start justify-between">
-                  <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${LEVEL_STYLES[e.level]}`}>
+                  <span
+                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${LEVEL_STYLES[e.level]}`}
+                  >
                     {e.level}
                   </span>
-                  <span className={`text-3xl ${large ? "sm:text-5xl" : ""}`}>{e.emoji}</span>
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary">
+                    <GuideIcon
+                      slug={e.slug}
+                      className={large ? "h-7 w-7 sm:h-9 sm:w-9" : "h-6 w-6"}
+                    />
+                  </span>
                 </div>
-                <h3 className={`mt-4 font-display font-bold tracking-tight ${large ? "text-2xl sm:text-3xl" : "text-lg"}`}>
+                <h3
+                  className={`mt-4 font-display font-bold tracking-tight ${large ? "text-2xl sm:text-3xl" : "text-lg"}`}
+                >
                   {pick(e.name, lang)}
                 </h3>
                 {large && (
-                  <p className="mt-2 text-sm text-muted-foreground line-clamp-3">{pick(e.summary, lang)}</p>
+                  <p className="mt-2 text-sm text-muted-foreground line-clamp-3">
+                    {pick(e.summary, lang)}
+                  </p>
                 )}
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-primary">
                   {t("read_more")} <ArrowRight className="h-3.5 w-3.5" />
@@ -168,10 +205,17 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal">{t("common_diseases")}</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("all_diseases")}</h2>
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+              {t("common_diseases")}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              {t("all_diseases")}
+            </h2>
           </div>
-          <Link to="/diseases" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+          <Link
+            to="/diseases"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
             {t("read_more")} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -184,10 +228,14 @@ function Index() {
               className="group rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-teal/10 text-2xl">{d.emoji}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-teal/10 text-teal">
+                  <GuideIcon slug={d.slug} className="h-6 w-6" />
+                </span>
                 <h3 className="font-display text-lg font-bold">{pick(d.name, lang)}</h3>
               </div>
-              <p className="mt-3 text-sm text-muted-foreground line-clamp-3">{pick(d.summary, lang)}</p>
+              <p className="mt-3 text-sm text-muted-foreground line-clamp-3">
+                {pick(d.summary, lang)}
+              </p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-primary">
                 {t("read_more")} <ArrowRight className="h-3.5 w-3.5" />
               </span>
@@ -201,7 +249,9 @@ function Index() {
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="rounded-3xl border border-border gradient-medical p-6 text-primary-foreground shadow-md lg:col-span-1">
             <Sparkles className="h-6 w-6" />
-            <p className="mt-3 text-xs font-semibold uppercase tracking-wider opacity-80">{t("daily_tip")}</p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wider opacity-80">
+              {t("daily_tip")}
+            </p>
             <p className="mt-3 text-lg font-medium leading-snug">{pick(DAILY_TIP, lang)}</p>
           </div>
 
@@ -212,13 +262,18 @@ function Index() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {MYTHS.map((m) => (
-                <div key={pick(m.topic, "en")} className="rounded-3xl border border-border bg-card p-5 shadow-sm">
+                <div
+                  key={pick(m.topic, "en")}
+                  className="rounded-3xl border border-border bg-card p-5 shadow-sm"
+                >
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {pick(m.topic, lang)}
                   </p>
                   <div className="mt-3 space-y-3">
                     <div className="rounded-xl bg-emergency/5 p-3 ring-1 ring-emergency/20">
-                      <p className="text-[11px] font-bold uppercase text-emergency">❌ {t("myth")}</p>
+                      <p className="text-[11px] font-bold uppercase text-emergency">
+                        ❌ {t("myth")}
+                      </p>
                       <p className="mt-1 text-sm">{pick(m.myth, lang)}</p>
                     </div>
                     <div className="rounded-xl bg-teal/5 p-3 ring-1 ring-teal/20">
